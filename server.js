@@ -40,6 +40,25 @@ io.on('connection', (socket) => {
     io.emit('estado_actualizado', data);
   });
 
+  // 3. El cliente solicita una carrera con origen, destino y tarifa
+  socket.on('solicitar_pedido', (pedidoData) => {
+    /*
+      pedidoData: { 
+        clienteId: socket.id, 
+        origenText: "Punto A", 
+        destinoText: "Punto B", 
+        precio: "$12.50", 
+        distancia: "3.2 km",
+        coordsOrigen: [lat, lng],
+        coordsDestino: [lat, lng]
+      }
+    */
+    console.log("📦 Nuevo pedido solicitado:", pedidoData);
+    
+    // Enviar la alerta a todos los repartidores
+    io.emit('nuevo_pedido_disponible', pedidoData);
+  });
+
   socket.on('disconnect', () => {
     console.log(`❌ Dispositivo desconectado: ${socket.id}`);
   });
