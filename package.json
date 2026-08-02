@@ -1,0 +1,13 @@
+{
+  "name": "servidor-tracking-motos",
+  "version": "1.0.0",
+  "description": "Servidor WebSocket para tracking de motos en tiempo real",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
