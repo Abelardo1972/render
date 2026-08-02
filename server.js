@@ -1,4 +1,3 @@
-// server.js
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -25,8 +24,20 @@ io.on('connection', (socket) => {
       { lat: -17.7833, lng: -63.1821, speed: 35, accuracy: 5, motoId: "MOTO-01" }
     */
     
-    // 2. Retransmitir Inmediatamente a Todos los Clientes Conectados
+    // Retransmitir Inmediatamente a Todos los Clientes Conectados
     io.emit('actualizar_posicion_cliente', data);
+  });
+
+  // 2. Escuchar cambios de estado del repartidor y notificar al cliente
+  socket.on('cambiar_estado', (data) => {
+    /*
+      Estructura de 'data':
+      { estado: 'ACEPTADO' | 'RECOGIDO' | 'ENTREGADO', motoId: 'MOTO-01' }
+    */
+    console.log(`📌 Estado cambiado a: ${data.estado}`);
+    
+    // Retransmitir el cambio de estado a todos los clientes
+    io.emit('estado_actualizado', data);
   });
 
   socket.on('disconnect', () => {
